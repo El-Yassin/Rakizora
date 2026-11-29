@@ -142,9 +142,14 @@ def takeoff(doc, a, log):
         raise SystemExit('لا توجد خطوط على الطبقات HASR-WALL أو HASR-PLAN — راجع README.md')
 
     # ---- walls grouped by name
-    groups, order, loose = {}, [], []
+    groups, order, loose, piece_item = {}, [], [], {}
     for lab, p in sorted(walls, key=lambda w: (-w[1].bounds[3], w[1].bounds[0])):
-        name = parse_label(lab)[0] if lab else None
+        name = None
+        if lab:
+            nm_, _, it_ = lab.partition('|')        # "الواجهة 1 | اسم البند" names this piece's row
+            name = parse_label(nm_)[0] or None
+            if it_.strip():
+                piece_item[id(p)] = it_.strip()
         if not name:
             loose.append(p); continue
         if name not in groups:
@@ -181,8 +186,12 @@ def takeoff(doc, a, log):
             continue
         if e.dxf.pattern_name.upper() in pats:
             nm = 'فتحة' if e.dxf.pattern_name.upper() == 'SOLID' else 'شباك'
-            if not any(o[1].intersection(p).area > 0.5 * p.area for o in opens):
-                opens.append((nm, p))
+            # one hatch may hold many windows: each separate part is one opening
+            for part in (p.geoms if hasattr(p, 'geoms') else [p]):
+                if not any(o[1].intersection(part).area > 0.5 * part.area for o in opens):
+                    bx = part.bounds
+                    nm_p = 'باب / فتحة' if nm == 'شباك' and bx[3] - bx[1] >= 2.0 else nm
+                    opens.append((nm_p, part))
         deco.append(p)
     deco_u = unary_union(deco) if deco else None
 
@@ -228,7 +237,7 @@ def takeoff(doc, a, log):
         # gross rows
         for k, q in enumerate(sorted(groups[g], key=lambda q: (q.bounds[0], q.bounds[1])), 1):
             d = rect_dims(q)
-            item = 'حدود الواجهة' if len(groups[g]) == 1 else f'الجزء {k}'
+            item = piece_item.get(id(q)) or ('حدود الواجهة' if len(groups[g]) == 1 else f'الجزء {k}')
             rows.append(dict(g=g, item=item, n=1, L=d[0] if d else None, H=d[1] if d else None,
                              faces=1, sign=1, area=q.area))
         if overlap > 1e-4:
@@ -309,6 +318,9 @@ def write_dxf(doc, a, order, rows, nets, plan_items, total, log):
     for e in list(msp.query('*')):
         if norm_layer(e.dxf.layer).startswith('QTY'):
             msp.delete_entity(e)        # re-run safe
+    for lay in doc.layers:              # the preparation layers stay in the file, switched off
+        if norm_layer(lay.dxf.name).startswith('HASR'):
+            lay.off()
 
     def ar(s):
         return '{\\fArial|b0|i0|c178|p34;' + s + '}'
