@@ -1,7 +1,7 @@
 # مخطط تحويل RakizoraFM إلى ERP لإدارة المرافق
 
 تاريخ المراجعة: 17 نوفمبر 2026.
-المستودع: https://github.com/RakizoraFM/Main-Page-
+المستودع: https://github.com/El-Yassin/Rakizora
 الفرع: main — الالتزام المثبت: f24211e6262ab8420fb24c4baee598a00e6d4ff9.
 نسخة الواجهة: V351، الميدان F128، الدخول S16. تاريخ آخر التزام في النسخة المفحوصة: 9 نوفمبر 2026.
 
@@ -123,12 +123,12 @@
 
 المراجع مثبتة على الالتزام المفحوص لتبقى قابلة للمقارنة:
 
-- [بنية الشركة وفصل Supabase](https://github.com/RakizoraFM/Main-Page-/blob/f24211e6262ab8420fb24c4baee598a00e6d4ff9/SAAS.md)
-- [بنية قاعدة البيانات والوظائف](https://github.com/RakizoraFM/Main-Page-/blob/f24211e6262ab8420fb24c4baee598a00e6d4ff9/supabase_setup.sql)
-- [مسار الدفع الحالي](https://github.com/RakizoraFM/Main-Page-/blob/f24211e6262ab8420fb24c4baee598a00e6d4ff9/supabase_setup.sql#L11064)
-- [حساب التكاليف الحالي](https://github.com/RakizoraFM/Main-Page-/blob/f24211e6262ab8420fb24c4baee598a00e6d4ff9/supabase_setup.sql#L3860)
-- [حوكمة الشراء](https://github.com/RakizoraFM/Main-Page-/blob/f24211e6262ab8420fb24c4baee598a00e6d4ff9/supabase_setup.sql#L9887)
-- [حدود التكامل](https://github.com/RakizoraFM/Main-Page-/blob/f24211e6262ab8420fb24c4baee598a00e6d4ff9/docs/V331-INTEGRATION.md)
-- [حدود الروابط](https://github.com/RakizoraFM/Main-Page-/blob/f24211e6262ab8420fb24c4baee598a00e6d4ff9/docs/V332-CONNECTIONS.md)
-- [الفوترة والمقاولون](https://github.com/RakizoraFM/Main-Page-/blob/f24211e6262ab8420fb24c4baee598a00e6d4ff9/docs/V330-BILLING.md)
-- [خريطة التطوير القائمة](https://github.com/RakizoraFM/Main-Page-/blob/f24211e6262ab8420fb24c4baee598a00e6d4ff9/ROADMAP.md)
+- [بنية الشركة وفصل Supabase](https://github.com/El-Yassin/Rakizora/blob/f24211e6262ab8420fb24c4baee598a00e6d4ff9/SAAS.md)
+- [بنية قاعدة البيانات والوظائف](https://github.com/El-Yassin/Rakizora/blob/f24211e6262ab8420fb24c4baee598a00e6d4ff9/supabase_setup.sql)
+- [مسار الدفع الحالي](https://github.com/El-Yassin/Rakizora/blob/f24211e6262ab8420fb24c4baee598a00e6d4ff9/supabase_setup.sql#L11064)
+- [حساب التكاليف الحالي](https://github.com/El-Yassin/Rakizora/blob/f24211e6262ab8420fb24c4baee598a00e6d4ff9/supabase_setup.sql#L3860)
+- [حوكمة الشراء](https://github.com/El-Yassin/Rakizora/blob/f24211e6262ab8420fb24c4baee598a00e6d4ff9/supabase_setup.sql#L9887)
+- [حدود التكامل](https://github.com/El-Yassin/Rakizora/blob/f24211e6262ab8420fb24c4baee598a00e6d4ff9/docs/V331-INTEGRATION.md)
+- [حدود الروابط](https://github.com/El-Yassin/Rakizora/blob/f24211e6262ab8420fb24c4baee598a00e6d4ff9/docs/V332-CONNECTIONS.md)
+- [الفوترة والمقاولون](https://github.com/El-Yassin/Rakizora/blob/f24211e6262ab8420fb24c4baee598a00e6d4ff9/docs/V330-BILLING.md)
+- [خريطة التطوير القائمة](https://github.com/El-Yassin/Rakizora/blob/f24211e6262ab8420fb24c4baee598a00e6d4ff9/ROADMAP.md)

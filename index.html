@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" data-theme="light">
 <head>
-<meta name="fm-version" content="V437">
+<meta name="fm-version" content="V438">
 <meta name="theme-color" content="#0f172a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
@@ -25809,10 +25809,11 @@ window.fmV91ExportContractorsExcel.__v115=true;window.fmV91ExportContractorsPDF.
 <script id="fm-v116-version-log">
 (function(){
 'use strict';
-const APP={version:'V437',date:'2026-11-21',name:'RakizoraFM — منصة تحليل بلاغات الصيانة'};
+const APP={version:'V438',date:'2026-12-07',name:'RakizoraFM — منصة تحليل بلاغات الصيانة'};
 window.FM_APP_VERSION=APP.version;
 Object.defineProperty(window,'FM_CHANGELOG',{configurable:true,get:()=>CHANGELOG});
 const CHANGELOG=[
+{v:"V438",d:"2026-12-07",t:"روابط المستودع بعد نقله",i:["المستودع انتقل إلى El-Yassin/Rakizora: روابط نسخ أكواد الدوال وملف supabase_setup.sql وقوالب Excel (الاستشاري والوقائية) تقرأ من الاسم الجديد.", "الرابط الاحتياطي للتطبيق الميداني وصفحة الدخول (عند فتح المنصة من ملف محلي) صار el-yassin.github.io/Rakizora."]},
 {v:"V437",d:"2026-11-21",t:"ثمانية أجزاء جديدة في الاشتراك",i:["أجزاء جديدة تُفعَّل أو تُوقف لكل شركة: المالية والمحاسبة، القوى العاملة، الأصول وQR، الطاقة والعدادات، الذكاء الاصطناعي، التقارير المتقدمة وبوابة المالك، غرامات العميل، التكامل ومصادر البيانات.", "الجزء غير المشمول تختفي صفحاته (والمنصة والميدان) ويرفض الخادم إنشاء بيانات في جداوله (القسم 151 من supabase_setup.sql).", "الشركات التي فُعّل اشتراكها قبل هذا الإصدار تبقى الأجزاء الجديدة مفتوحة لها حتى يصدر كود تفعيل جديد.", "صفحات المالية انتقلت من أوامر العمل والمستودعات والمستخلصات ومركز التكلفة إلى «المالية والمحاسبة».", "بطاقة «🧩 أجزاء المنصة في اشتراككم» تعرض صفحات كل جزء."]},
 {v:"V436",d:"2026-11-21",t:"البلاغات المحذوفة بالتصفير لا تعود",i:["قاعدة البيانات نفسها تتذكر كل بلاغ حذفه التصفير، وترفض رجوعه من أي جهاز أو تبويب قديم أو التطبيق المثبّت أو مصدر Google Sheets", "لا يعود البلاغ المحذوف إلا إذا رفعت ملفه بنفسك ووافقت على سؤال «إعادة رفعها؟»", "الجهاز الذي ما زال يحمل بلاغات محذوفة يحذف نسخته المحلية تلقائياً عند الفتح", "بطاقة «🪦 البلاغات المحذوفة بالتصفير» في الإعدادات ← السحابة: العدد لكل منطقة، وفحص نسخة الجهاز، والسماح بإعادة رفعها"]},
 {v:"V435",d:"2026-11-21",t:"الرئيسية تبقى كما هي عند الفتح والعودة إليها",i:["قسم «📊 متابعة المشروع» وشريط الأهداف وبطاقة توقع الالتزام لا تختفي ثم تعود عند فتح الرئيسية أو الرجوع إليها من صفحة أخرى","آخر أرقام محفوظة تظهر بنفس شكل الرئيسية وتنسيقها حتى تكتمل الأرقام الحية"]},
@@ -30362,7 +30363,7 @@ function atobSafe(k){try{return atob(k.split('.')[1].replace(/-/g,'+').replace(/
 function fieldLink(){const c=C.cfg();if(!c.url){toast('اربط السحابة أولاً','warning');return}
  const code=btoa(unescape(encodeURIComponent(JSON.stringify(c))));
  /* V140 — build a ready-to-send link: field.html next to this page, or the published site when opened from a local file */
- const BKEY='fm_field_base_v140',DEF='https://rakizorafm.github.io/Main-Page-/field.html';
+ const BKEY='fm_field_base_v140',DEF='https://el-yassin.github.io/Rakizora/field.html';
  const auto=()=>/^https?:$/.test(location.protocol)?location.origin+location.pathname.replace(/[^/]*$/,'')+'field.html':DEF;
  let base='';try{base=S(localStorage.getItem(BKEY))}catch(e){}if(!base)base=auto();
  const full=()=>base.replace(/#.*$/,'')+'#cfg='+code;
@@ -30549,7 +30550,7 @@ const toast=(m,t)=>{try{window.showToast?.(m,t||'success')}catch(e){}};
 const RN={riyadh:'الرياض',qassim:'القصيم'};
 const ROLE=C.ROLE,POS=C.POS,POSROLE=C.POSROLE,posOf=u=>C.posOf(u);
 const me=()=>C.state&&C.state.profile||{};
-const loginUrl=()=>/^https?:$/.test(location.protocol)?location.origin+location.pathname.replace(/[^/]*$/,'')+'start.html':'https://rakizorafm.github.io/Main-Page-/start.html';
+const loginUrl=()=>/^https?:$/.test(location.protocol)?location.origin+location.pathname.replace(/[^/]*$/,'')+'start.html':'https://el-yassin.github.io/Rakizora/start.html';
 const isEmail=e=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(S(e));
 
 /* temporary password: 10 characters, no look-alike letters, always with a digit */
@@ -32671,7 +32672,7 @@ const fmt=n=>Number(n||0).toLocaleString('ar-EG');
 const toast=(m,t)=>{try{window.showToast?.(m,t||'success')}catch(e){}};
 const me=()=>C.state&&C.state.profile||null,pos=p=>p?C.posOf(p):'';
 const RN={riyadh:'الرياض',qassim:'القصيم'};
-const loginUrl=()=>/^https?:$/.test(location.protocol)?location.origin+location.pathname.replace(/[^/]*$/,'')+'start.html':'https://rakizorafm.github.io/Main-Page-/start.html';
+const loginUrl=()=>/^https?:$/.test(location.protocol)?location.origin+location.pathname.replace(/[^/]*$/,'')+'start.html':'https://el-yassin.github.io/Rakizora/start.html';
 const lsGet=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}},lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const day=d=>new Date(d.getTime()+108e5).toISOString().slice(0,10);
 /* ---------- activity ---------- */
@@ -35641,7 +35642,7 @@ const rnd=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>x.toString(16
    <ol style="margin:6px 0;line-height:1.9">
     ${ok(!!s.vapid_public,'المفاتيح: «🔑 توليد المفاتيح» ثم انسخ المفتاح الخاص إلى أسرار الدالة باسم <code>VAPID_PRIVATE</code>.')}
     ${ok(!!st.fn_url&&st.has_secret,'الربط: اكتب رابط الدالة واضغط «🔐 حفظ الربط وتوليد السر»، ثم انسخ السر إلى أسرار الدالة باسم <code>FM_PUSH_HOOK</code>.')}
-    <li>⬜ في Supabase ← Edge Functions ← <b>Deploy a new function</b> ← «Via Editor»: الاسم <code>fm-push</code>، والصق محتوى الملف <a href="https://github.com/RakizoraFM/Main-Page-/blob/main/supabase/functions/fm-push/index.ts" target="_blank" rel="noopener">supabase/functions/fm-push/index.ts</a>، ثم أوقف «Verify JWT» في إعدادات الدالة.</li>
+    <li>⬜ في Supabase ← Edge Functions ← <b>Deploy a new function</b> ← «Via Editor»: الاسم <code>fm-push</code>، والصق محتوى الملف <a href="https://github.com/El-Yassin/Rakizora/blob/main/supabase/functions/fm-push/index.ts" target="_blank" rel="noopener">supabase/functions/fm-push/index.ts</a>، ثم أوقف «Verify JWT» في إعدادات الدالة.</li>
     ${ok(st.pg_net,'Database ← Extensions: فعّل <b>pg_net</b> (للإرسال الفوري)'+(st.pg_cron?'':' و<b>pg_cron</b> (لتذكير التالف المتأخر كل صباح، ثم أعد تشغيل supabase_setup.sql)')+'.')}
     ${ok(!!s.enabled,'فعّل الإشعارات من الخيار أدناه، ثم «🔔 إعدادات الإشعارات» ← تفعيل على جهازك ← «📨 أرسل لي تجربة».')}
    </ol>
@@ -41136,10 +41137,10 @@ const hex=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>x.toString(16
 async function rpc(fn,a){const d=await C.engClient();const r=await d.rpc(fn,a||{});if(r.error)throw Error(r.error.message);return r.data}
 const missing=e=>/does not exist|schema cache|Could not find/i.test(String(e&&e.message||e));
 async function copy(t){try{await navigator.clipboard.writeText(t);say('✅ نُسخ');return true}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}a.remove();say(ok?'✅ نُسخ':'تعذّر النسخ تلقائياً',ok?'success':'warning');return ok}}
-async function code(){for(const u of ['supabase/functions/fm-push/index.ts','https://raw.githubusercontent.com/RakizoraFM/Main-Page-/main/supabase/functions/fm-push/index.ts']){
+async function code(){for(const u of ['supabase/functions/fm-push/index.ts','https://raw.githubusercontent.com/El-Yassin/Rakizora/main/supabase/functions/fm-push/index.ts']){
  try{const r=await fetch(u,{cache:'no-store'});if(r.ok){const t=await r.text();if(/fm_push_claim/.test(t))return t}}catch(e){}}throw Error('code')}
 // the end of supabase_setup.sql from a section marker (the big file can stop part-way in the SQL editor)
-async function sqlTail(n){for(const u of ['supabase_setup.sql','https://raw.githubusercontent.com/RakizoraFM/Main-Page-/main/supabase_setup.sql']){
+async function sqlTail(n){for(const u of ['supabase_setup.sql','https://raw.githubusercontent.com/El-Yassin/Rakizora/main/supabase_setup.sql']){
  try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)continue;const t=await r.text(),i=t.indexOf('-- ---------- '+n+')');if(i>=0)return t.slice(i)}catch(e){}}throw Error('sql')}
 window.fmV273SqlTail=sqlTail;
 function diag(st){const h=st&&st.http_status,b=S(st&&st.http_body);
@@ -41191,9 +41192,9 @@ async function open(){if(!isAdmin()){say('المعالج لمدير النظام
    const em=S(C.state&&C.state.profile&&C.state.profile.email);
    await rpc('fm_push_autoset',{p:{vapid_public:pub,vapid_private:priv,hook_secret:hex(32),fn_url:fnUrl(),anon_key:cfg().key||null,subject:em?'mailto:'+em:''}});
    say('✅ تم التجهيز');open()}catch(e){q('[data-m1]').innerHTML=`<div class="msg r">${esc(missing(e)?'شغّل القسم 70 من supabase_setup.sql':e.message)}</div>`;b.disabled=false;b.textContent='⚡ جهّز الآن'}};
- q('[data-code]').onclick=async()=>{try{await copy(await code())}catch(e){window.open('https://github.com/RakizoraFM/Main-Page-/blob/main/supabase/functions/fm-push/index.ts','_blank','noopener');say('افتح الملف وانسخه من GitHub','warning')}};
+ q('[data-code]').onclick=async()=>{try{await copy(await code())}catch(e){window.open('https://github.com/El-Yassin/Rakizora/blob/main/supabase/functions/fm-push/index.ts','_blank','noopener');say('افتح الملف وانسخه من GitHub','warning')}};
  q('[data-name]').onclick=()=>copy('fm-push');
- const sq=q('[data-sql]');if(sq)sq.onclick=async()=>{sq.disabled=true;try{await copy(await sqlTail('69'))}catch(e){window.open('https://github.com/RakizoraFM/Main-Page-/blob/main/supabase_setup.sql','_blank','noopener');say('انسخ من «-- ---------- 69)» حتى نهاية الملف','warning')}sq.disabled=false};
+ const sq=q('[data-sql]');if(sq)sq.onclick=async()=>{sq.disabled=true;try{await copy(await sqlTail('69'))}catch(e){window.open('https://github.com/El-Yassin/Rakizora/blob/main/supabase_setup.sql','_blank','noopener');say('انسخ من «-- ---------- 69)» حتى نهاية الملف','warning')}sq.disabled=false};
  const re=q('[data-re]');if(re)re.onclick=()=>open();
  q('[data-chk]').onclick=async ev=>{const b=ev.currentTarget,m=q('[data-m3]');b.disabled=true;m.innerHTML='<div class="msg y">⏳ نتصل بالدالة…</div>';
   try{await rpc('fm_push_check');let x=null;for(let i=0;i<6;i++){await new Promise(r=>setTimeout(r,2500));x=await rpc('fm_push_status');if(x.http_status)break}
@@ -41602,7 +41603,7 @@ const RN={riyadh:'الرياض',qassim:'القصيم'};
 const loadZip=()=>window.JSZip?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement('script');s.src=JSZIP;s.onload=res;s.onerror=()=>rej(Error('تعذر تحميل مكتبة JSZip — تحقق من الاتصال'));document.head.appendChild(s)});
 let TPL=null;
 async function tpl(){if(TPL)return TPL;
- for(const u of ['fci_template.xlsx','https://raw.githubusercontent.com/RakizoraFM/Main-Page-/main/fci_template.xlsx']){try{const r=await fetch(u,{cache:'no-cache'});if(r.ok){TPL=await r.arrayBuffer();return TPL}}catch(e){}}
+ for(const u of ['fci_template.xlsx','https://raw.githubusercontent.com/El-Yassin/Rakizora/main/fci_template.xlsx']){try{const r=await fetch(u,{cache:'no-cache'});if(r.ok){TPL=await r.arrayBuffer();return TPL}}catch(e){}}
  throw Error('تعذر تحميل نموذج الاستشاري (fci_template.xlsx)')}
 const X=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 /* replace one existing cell, keeping its style; '' empties it */
@@ -42998,7 +42999,7 @@ function dbox(d,w){try{const dlg=d.querySelector('.fm122-dlg')||d;if(dlg.querySe
    else if(r&&r.error)Q('[data-stt]').textContent=msg(r.error.message)}catch(e){}})();
  Q('[data-sv]').onclick=async()=>{const value={enabled:Q('[data-en]').checked,auto:Q('[data-au]').checked,from_name:S(Q('[data-fn]').value).slice(0,80),reply_to:S(Q('[data-rt]').value).slice(0,120)};
   try{const c=await C.engClient();const r=await c.from('fm_settings').upsert({key:'mail',value,updated_at:new Date().toISOString()});if(r.error)throw r.error;CFG=value;AT=Date.now();toast('تم حفظ إعداد البريد')}catch(e){toast(msg(e.message),'error')}};
- Q('[data-cp]').onclick=async()=>{let t='';for(const u of ['supabase/functions/fm-mail/index.ts','https://raw.githubusercontent.com/RakizoraFM/Main-Page-/main/supabase/functions/fm-mail/index.ts']){try{const r=await fetch(u,{cache:'no-cache'});if(r.ok){t=await r.text();break}}catch(e){}}
+ Q('[data-cp]').onclick=async()=>{let t='';for(const u of ['supabase/functions/fm-mail/index.ts','https://raw.githubusercontent.com/El-Yassin/Rakizora/main/supabase/functions/fm-mail/index.ts']){try{const r=await fetch(u,{cache:'no-cache'});if(r.ok){t=await r.text();break}}catch(e){}}
   if(!t){toast('تعذر جلب كود الدالة','error');return}try{await navigator.clipboard.writeText(t);toast('تم نسخ كود الدالة fm-mail')}catch(e){prompt('انسخ الكود:',t)}};
  Q('[data-ts]').onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{const r=await invoke({test:true});toast('✅ أُرسلت رسالة تجربة إلى '+(r.to||[]).join('، '))}catch(er){toast(msg(er.message),'error')}finally{b.disabled=false}};
 });
@@ -43123,7 +43124,7 @@ const X=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g
 const RN={riyadh:'الرياض',qassim:'القصيم'};
 let TPL=null;
 async function tpl(){if(TPL)return TPL;
- for(const u of ['ppm_template.xlsx','https://raw.githubusercontent.com/RakizoraFM/Main-Page-/main/ppm_template.xlsx']){try{const r=await fetch(u,{cache:'no-cache'});if(r.ok){TPL=await r.arrayBuffer();return TPL}}catch(e){}}
+ for(const u of ['ppm_template.xlsx','https://raw.githubusercontent.com/El-Yassin/Rakizora/main/ppm_template.xlsx']){try{const r=await fetch(u,{cache:'no-cache'});if(r.ok){TPL=await r.arrayBuffer();return TPL}}catch(e){}}
  throw Error('تعذر تحميل نموذج الاستشاري (ppm_template.xlsx)')}
 
 /* ---------- logos (shared with V278) ---------- */
@@ -45534,7 +45535,7 @@ async function setup(v){v.innerHTML='<div class="fm125-src">جارٍ الفحص�
    في الطابور: ${st.queued} • بانتظار المنصة: ${st.waiting} • أُرسل (30 يوماً): ${st.sent30} • فشل: ${st.failed30}${st.last_err?'<br>آخر خطأ: '+esc(msg(st.last_err)):''}</div></div>`;
  v.querySelector('[data-link]').onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{const h=[...crypto.getRandomValues(new Uint8Array(24))].map(x=>x.toString(16).padStart(2,'0')).join('');
   await rpc('fm_report_autoset',{p:{fn_url:S(cfg.url).replace(/\/+$/,'')+'/functions/v1/fm-report',hook:h,anon_key:S(cfg.key)}});toast('تم الربط');await setup(v)}catch(er){toast(msg(er.message),'error')}finally{b.disabled=false}};
- v.querySelector('[data-code]').onclick=async()=>{let t='';for(const u of ['supabase/functions/fm-report/index.ts','https://raw.githubusercontent.com/RakizoraFM/Main-Page-/main/supabase/functions/fm-report/index.ts']){try{const r=await fetch(u,{cache:'no-store'});if(r.ok){t=await r.text();if(/fm-report/.test(t))break}}catch(e){}}
+ v.querySelector('[data-code]').onclick=async()=>{let t='';for(const u of ['supabase/functions/fm-report/index.ts','https://raw.githubusercontent.com/El-Yassin/Rakizora/main/supabase/functions/fm-report/index.ts']){try{const r=await fetch(u,{cache:'no-store'});if(r.ok){t=await r.text();if(/fm-report/.test(t))break}}catch(e){}}
   if(!t)return toast('تعذّر جلب الكود','error');try{await navigator.clipboard.writeText(t);toast('نُسخ كود الدالة')}catch(e){const w=window.open('','_blank');if(w){w.document.write('<pre>'+esc(t)+'</pre>');w.document.close()}}};
  v.querySelector('[data-chk]').onclick=async e=>{const b=e.currentTarget;b.disabled=true;const r=v.querySelector('[data-res]');r.textContent='جارٍ الفحص…';try{await rpc('fm_report_check');await new Promise(z=>setTimeout(z,6000));await setup(v)}catch(er){r.textContent=msg(er.message)}finally{b.disabled=false}}}
 /* platform reports waiting for this person: build and send (one at a time) */
@@ -47164,7 +47165,7 @@ function bind(c){const q=s=>c.querySelector(s);
  q('[data-now]').onclick=e=>now(e.currentTarget);q('[data-now2]').onclick=e=>now(e.currentTarget);
  q('[data-link]').onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{const cfg=C.cfg?C.cfg():{};const h=[...crypto.getRandomValues(new Uint8Array(24))].map(x=>x.toString(16).padStart(2,'0')).join('');
   await rpc('fm_backup_srv_autoset',{p:{fn_url:S(cfg.url).replace(/\/+$/,'')+'/functions/v1/fm-backup',hook:h,anon_key:S(cfg.key)}});toast('تم الربط');await render(c,true)}catch(er){toast(msg(er.message),'error')}finally{b.disabled=false}};
- q('[data-code]').onclick=async()=>{let t='';for(const u of ['supabase/functions/fm-backup/index.ts','https://raw.githubusercontent.com/RakizoraFM/Main-Page-/main/supabase/functions/fm-backup/index.ts']){try{const r=await fetch(u,{cache:'no-store'});if(r.ok){t=await r.text();if(/fm-backup/.test(t))break;t=''}}catch(e){}}
+ q('[data-code]').onclick=async()=>{let t='';for(const u of ['supabase/functions/fm-backup/index.ts','https://raw.githubusercontent.com/El-Yassin/Rakizora/main/supabase/functions/fm-backup/index.ts']){try{const r=await fetch(u,{cache:'no-store'});if(r.ok){t=await r.text();if(/fm-backup/.test(t))break;t=''}}catch(e){}}
   if(!t)return toast('تعذّر جلب الكود','error');try{await navigator.clipboard.writeText(t);toast('نُسخ كود الدالة')}catch(e){const w=window.open('','_blank');if(w){w.document.write('<pre>'+esc(t)+'</pre>');w.document.close()}}};
  c.querySelectorAll('[data-dl]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{const cl=await C.engClient();const r=await cl.functions.invoke('fm-backup',{body:{action:'sign',path:b.dataset.dl}});
    let er=r.error&&r.error.message;if(r.error){try{const j=await r.error.context.json();er=j.error||er}catch(e){}}if(er)throw Error(er);
