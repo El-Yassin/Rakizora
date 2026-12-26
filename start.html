@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="fm-version" content="S17">
+<meta name="fm-version" content="S18">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -128,7 +128,7 @@ const frame=(inner)=>{const t=readT();app.innerHTML=`<img class="logo" src="${LO
 function tenantError(t){frame(`<h2>الدخول للشركة</h2>${msg(esc(t))}<div class="msg info">استخدم رابط الدخول الذي أرسله مزود الخدمة.</div>`)}
 /* resolve the company: ?c=code, else the one saved on this device; a change signs the old session out */
 async function tenantStep(){const qc=S(new URLSearchParams(location.search).get('c')).toLowerCase(),cur=readT(),code=qc||(cur&&cur.code)||'';if(!code)return true;
- let t=null;try{t=await (API.tenant||ctlTenant)(code)}catch(e){if(!qc&&cur){applyBrand(cur);return true}tenantError('تعذّر التحقق من الشركة — تحقق من الاتصال ثم أعد المحاولة');return false}
+ let t=null;try{t=await withTO((API.tenant||ctlTenant)(code),'tenant')}catch(e){if(!qc&&cur){applyBrand(cur);return true}if(e&&e.fmTo)throw e;tenantError('تعذّر التحقق من الشركة — تحقق من الاتصال ثم أعد المحاولة');return false}
  if(!t||t.status==='unknown'){if(qc){tenantError('رمز الشركة غير صحيح: '+code);return false}try{localStorage.removeItem(TKEY)}catch(e){}return true}
  if(t.status==='suspended'){try{localStorage.setItem(TKEY,JSON.stringify({code:t.code,name:t.name,logo:t.logo,color:t.color,status:t.status}))}catch(e){}tenantError(`حساب ${t.name} موقوف حالياً — تواصل مع مزود الخدمة.`);return false}
  const changed=!cur||cur.code!==t.code||readCfg().url!==S(t.url).replace(/\/+$/,'');
@@ -224,25 +224,46 @@ function welcomeView(p,mode){
 async function signOut(){try{await API.signOut()}catch(e){}location.reload()}
 
 async function route(){
- const p=await API.me();if(!p)return loginView('in');
- if(p.role==='pending'||p.active===false||!ROUTE[p.role])return pendingView(p);
- if(p.must_change_pw)return newPasswordView('',true);
- const R=API.routes?await API.routes():{};welcomeView(p,rtMode(p,R));
+ try{
+  const p=await withTO(API.me(),'me');if(!p)return loginView('in');
+  if(p.role==='pending'||p.active===false||!ROUTE[p.role])return pendingView(p);
+  if(p.must_change_pw)return newPasswordView('',true);
+  const R=API.routes?await withTO(API.routes(),'routes'):{};welcomeView(p,rtMode(p,R));
+ }catch(e){if(e&&e.fmTo)return timeoutView(e.fmTo);throw e}
 }
 
 /* S10: no connection — open the last app used on this device from its saved copy (sw.js) */
 const lastApp=()=>{try{const l=localStorage.getItem('fm_last_app');return /^(index|field)\.html$/.test(l||'')?l:null}catch(e){return null}};
 function offlineView(l){frame(`<h2>📴 لا يوجد اتصال</h2><div class="sub">جارٍ فتح ${DEST[l]} من النسخة المحفوظة على هذا الجهاز…</div><button class="go" id="o-go">فتح ${DEST[l]}</button><button class="go sec" id="o-re">إعادة المحاولة</button>`);
  $('#o-go').onclick=()=>location.replace(l);$('#o-re').onclick=()=>location.reload();clearTimeout(timer);timer=setTimeout(()=>location.replace(l),900)}
+/* S18: no boot step waits forever — after FM_START_TO ms (12 s) the page says it could not connect and offers
+   retry / a fresh session (removes only fm-cloud-auth) / the last saved app. A late answer of the timed-out step is ignored. */
+const TO_MS=()=>{const v=+window.FM_START_TO;return v>0?v:12000};
+const TO_STEP={tenant:'التحقق من الشركة',session:'قراءة الجلسة',me:'التحقق من الحساب',routes:'إعدادات التوجيه'};
+function withTO(p,step){let t;return Promise.race([Promise.resolve(p).finally(()=>clearTimeout(t)),new Promise((_,rej)=>{t=setTimeout(()=>{const e=new Error('timeout '+step);e.fmTo=step;rej(e)},TO_MS())})])}
+const freshSession=()=>{try{localStorage.removeItem('fm-cloud-auth')}catch(e){}client=null};
+function timeoutView(step){clearTimeout(timer);const l=lastApp();
+ frame(`<h2>⚠️ تعذّر الاتصال</h2><div class="sub">لم يصل رد من الخادم خلال ${Math.round(TO_MS()/1000)} ثانية (${esc(TO_STEP[step]||step)}).</div>
+  <div class="msg info">تحقق من الإنترنت ثم أعد المحاولة. إن تكرر ذلك فابدأ جلسة جديدة: يُحذف تسجيل الدخول المحفوظ على هذا الجهاز فقط، ثم تسجّل الدخول من جديد.</div>
+  <button class="go" id="t-re">🔄 إعادة المحاولة</button>
+  <button class="go sec" id="t-new">🚪 تسجيل الخروج وبدء جلسة جديدة</button>
+  ${l?`<button class="go sec" id="t-last">📂 فتح آخر نسخة محفوظة (${DEST[l]})</button>`:''}`);
+ app.dataset.fmTo=step;
+ $('#t-re').onclick=()=>location.reload();
+ $('#t-new').onclick=()=>{freshSession();location.reload()};
+ if(l)$('#t-last').onclick=()=>location.replace(l)}
 async function boot(){
+ /* S18: start.html?logout=1 drops the saved session and opens the sign-in page (the company code stays) */
+ const qs=new URLSearchParams(location.search);
+ if(qs.get('logout')==='1'){freshSession();qs.delete('logout');try{history.replaceState(null,'',location.pathname+(qs.toString()?'?'+qs:'')+location.hash)}catch(e){}}
  if(!navigator.onLine&&lastApp())return offlineView(lastApp());
- if(!(await tenantStep()))return;
+ try{if(!(await tenantStep()))return}catch(e){if(e&&e.fmTo)return timeoutView(e.fmTo);throw e}
  if(!valid(readCfg()))return setupView();
  try{
-  if(/type=recovery/.test(location.hash)){await sb();return} /* the auth listener opens the new-password view */
-  const s=await API.session();if(!s)return loginView('in');
+  if(/type=recovery/.test(location.hash)){await withTO(sb(),'session');return} /* the auth listener opens the new-password view */
+  const s=await withTO(API.session(),'session');if(!s)return loginView('in');
   await route();
- }catch(e){if(lastApp()&&/fetch|network|Failed|Load failed/i.test(String(e&&e.message||e)))return offlineView(lastApp());loginView('in','',ARmsg(e.message))}
+ }catch(e){if(e&&e.fmTo)return timeoutView(e.fmTo);if(lastApp()&&/fetch|network|Failed|Load failed/i.test(String(e&&e.message||e)))return offlineView(lastApp());loginView('in','',ARmsg(e.message))}
 }
 window.fmStartBoot=boot;
 boot();
