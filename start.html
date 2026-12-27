@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="fm-version" content="S19">
+<meta name="fm-version" content="S20">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -41,6 +41,7 @@ input:focus{outline:2px solid #93c5fd;border-color:#60a5fa}
 .who span{color:var(--mut);font-size:12.5px;font-weight:700}
 .spin{width:30px;height:30px;border:3px solid #dbeafe;border-top-color:var(--pri);border-radius:50%;margin:18px auto;animation:r .8s linear infinite}
 @keyframes r{to{transform:rotate(360deg)}}
+.tosite{display:block;width:100%;margin-top:14px;padding:10px;min-height:42px;border:0;background:none;color:#475569;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
 .foot{text-align:center;color:#94a3b8;font-size:11.5px;margin-top:14px}
 .tn{display:flex;align-items:center;justify-content:center;gap:8px;margin:-2px 0 10px;font-weight:900;font-size:15px}.tn img{width:34px;height:34px;object-fit:contain;border-radius:8px}
 </style>
@@ -124,7 +125,9 @@ const API=window.FMStartAPI=window.FMStartAPI||{
 };
 
 /* ---------- views ---------- */
-const frame=(inner)=>{const t=readT();app.innerHTML=`<img class="logo" src="${LOGO}" alt="RakizoraFM">${t&&t.name?`<div class="tn">${t.logo?`<img src="${esc(t.logo)}" alt="">`:''}<span>${esc(t.name)}</span></div>`:''}${inner}<div class="foot">RakizoraFM • إدارة المرافق والأصول الذكية</div>`};
+const frame=(inner)=>{const t=readT();app.innerHTML=`<img class="logo" src="${LOGO}" alt="RakizoraFM">${t&&t.name?`<div class="tn">${t.logo?`<img src="${esc(t.logo)}" alt="">`:''}<span>${esc(t.name)}</span></div>`:''}${inner}${t&&t.code&&navigator.onLine?`<button type="button" class="tosite" id="to-site">↩️ الدخول للمنصة الأساسية (الخروج من ${esc(t.name||t.code)})</button>`:''}<div class="foot">RakizoraFM • إدارة المرافق والأصول الذكية</div>`;
+ /* S20: on a company device, a visible way back to the site's own platform (same as ?site=1) */
+ const b=document.getElementById('to-site');if(b)b.onclick=()=>location.replace(location.pathname+'?site=1')};
 function tenantError(t){frame(`<h2>الدخول للشركة</h2>${msg(esc(t))}<div class="msg info">استخدم رابط الدخول الذي أرسله مزود الخدمة.</div>`)}
 /* resolve the company: ?c=code, else the one saved on this device; a change signs the old session out */
 /* S19: back to the site's own project — forget the saved company, use DEFAULT_CFG again, drop the company's session */
