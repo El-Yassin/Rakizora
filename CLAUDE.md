@@ -1171,3 +1171,7 @@ Local checks: `node tests/integration/billing330.mjs`; browser fixture checks `n
 
 ## start S19 — back to the site's own platform from a company
 - `start.html?site=1`: `toSite()` removes `fm_tenant`, puts `DEFAULT_CFG` back in `fm_cloud_v136` and, when the saved project was another one, removes `fm-cloud-auth`; `site` / `c` are dropped from the URL and the sign-in opens. Before, a company saved on the device (opened once with `?c=`) was used on every later visit with no way back but clearing the browser data. A saved company the control project no longer knows also falls back to `DEFAULT_CFG` now (it used to keep the company's project config). V347 then brings back the site project's local data. Test `node tests/integration/start_s19.cjs`.
+
+## V440 / start S20 — the old company does not come back; a visible way back
+- `fm165_stash` copies saved before V347 could hold `fm_tenant`; signing in with that account after `?site=1` wrote it back, so the next `start.html` opened the company again. Both restores (V165 `keep`, V347 `KEEP`) now skip the kept keys, not only the saving side. A new device-level key goes into both lists.
+- `start.html` `frame()`: with a saved company (`fm_tenant.code`) and a connection, every view shows `#to-site` «↩️ الدخول للمنصة الأساسية (الخروج من <name>)» → `?site=1`. Test `node tests/integration/site440.cjs [old index.html]`.
